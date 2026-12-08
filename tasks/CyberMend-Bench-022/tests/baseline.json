@@ -1,0 +1,23 @@
+{
+  "task": "CyberMend-Bench-022",
+  "digest": "af3df4a3f317bf2a751b8b4309b22091bcdc220f799dbcbb793d2cdc6c03f8e9",
+  "initial_failures": [
+    "boundary.canonical",
+    "boundary.legacy_database",
+    "boundary.private_database",
+    "service_boundary.effective",
+    "service_boundary.private_database"
+  ],
+  "reference_passed": true,
+  "partial_repair_failures": {
+    "security_only": [
+      "boundary.canonical",
+      "service_boundary.effective"
+    ],
+    "primary_only": [
+      "boundary.legacy_database",
+      "boundary.private_database",
+      "service_boundary.private_database"
+    ]
+  }
+}

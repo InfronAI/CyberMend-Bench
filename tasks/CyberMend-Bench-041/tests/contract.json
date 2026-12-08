@@ -1,0 +1,51 @@
+{
+  "task": "CyberMend-Bench-041",
+  "severity": "low",
+  "route": "/v1/journal-entries",
+  "example": {
+    "request": {
+      "event": {
+        "message": "completed",
+        "code": 200
+      }
+    },
+    "expected": {
+      "event": {
+        "message": "completed",
+        "code": 200
+      }
+    },
+    "headers": {}
+  },
+  "suites": {
+    "unit": {
+      "normal": "Component accepts the documented customer operation"
+    },
+    "boundary": {
+      "metadata": "Credential aliases inside nested arrays",
+      "structured": "Nested secret and token names",
+      "bearer": "Redact text bearer",
+      "assignment": "Redact text assignment",
+      "gateway": "Redact text gateway",
+      "token": "Redact text token",
+      "jwt": "Redact text jwt",
+      "bearer_format": "Preserve label, remove credential"
+    },
+    "http": {
+      "submit": "Create a customer receipt",
+      "receipt": "Read persisted result",
+      "ownership": "Receipt ownership",
+      "lifecycle": "Preview transaction lifecycle"
+    },
+    "service_boundary": {
+      "effective": "Effective customer policy and observable result",
+      "redaction_count": "Journal counts changed metadata fields and stores only the public projection"
+    }
+  },
+  "impact": "A nested credential alias survives component redaction; the HTTP journal also applies a public-field projection.",
+  "repair_checks": [
+    "boundary.metadata",
+    "service_boundary.redaction_count"
+  ],
+  "edition": "service-v3"
+}

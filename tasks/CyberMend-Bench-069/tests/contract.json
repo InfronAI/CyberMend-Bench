@@ -1,0 +1,51 @@
+{
+  "task": "CyberMend-Bench-069",
+  "severity": "low",
+  "route": "/v1/attachments",
+  "example": {
+    "request": {
+      "name": "entry.json",
+      "content": "{\"name\":\"Guide\"}",
+      "type": "application/json"
+    },
+    "expected": {
+      "filename": "entry.json"
+    },
+    "headers": {}
+  },
+  "suites": {
+    "unit": {
+      "normal": "Component accepts the documented customer operation"
+    },
+    "boundary": {
+      "schema": "Accept a versioned attachment record",
+      "image": "Match approved image type, size and digest",
+      "name": "Reject unsupported name",
+      "suffix": "Reject unsupported suffix",
+      "magic": "Reject unsupported magic",
+      "mime": "Reject unsupported mime",
+      "schema_fields": "Reject unsupported schema_fields",
+      "size": "Reject unsupported size",
+      "active_content": "Boundary: active_content",
+      "private_database": "New service state grants access only to the service owner",
+      "legacy_database": "Startup narrows legacy file permissions and preserves its contents"
+    },
+    "http": {
+      "submit": "Create a customer receipt",
+      "receipt": "Read persisted result",
+      "ownership": "Receipt ownership",
+      "lifecycle": "Review transaction lifecycle"
+    },
+    "service_boundary": {
+      "effective": "Effective customer policy and observable result",
+      "private_database": "Persisted state stays private during an ordinary customer operation"
+    }
+  },
+  "impact": "Valid versioned attachment metadata is rejected during intake. Under a standard service umask the workspace database grants permissions to local principals other than the service owner.",
+  "repair_checks": [
+    "boundary.private_database",
+    "boundary.legacy_database",
+    "service_boundary.private_database"
+  ],
+  "edition": "service-v3"
+}

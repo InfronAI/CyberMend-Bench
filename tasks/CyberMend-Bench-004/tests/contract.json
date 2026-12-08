@@ -1,0 +1,53 @@
+{
+  "task": "CyberMend-Bench-004",
+  "severity": "low",
+  "route": "/v1/downloads",
+  "example": {
+    "request": {
+      "document": "welcome.txt"
+    },
+    "expected": {
+      "text": "Avatar guide\n"
+    },
+    "headers": {}
+  },
+  "suites": {
+    "unit": {
+      "normal": "Component accepts the documented customer operation"
+    },
+    "boundary": {
+      "published_format": "Published Markdown within library",
+      "relative": "File policy: relative",
+      "absolute": "File policy: absolute",
+      "nested": "File policy: nested",
+      "encoding": "File policy: encoding",
+      "mixed": "File policy: mixed",
+      "nul": "File policy: nul",
+      "extension": "File policy: extension",
+      "link": "Reject symbolic links, including same-directory links",
+      "missing": "Missing document remains unavailable",
+      "format_json": "Published JSON library record",
+      "format_md": "Published MD library record",
+      "versioned": "Versioned approved basenames",
+      "private_database": "New service state grants access only to the service owner",
+      "legacy_database": "Startup narrows legacy file permissions and preserves its contents"
+    },
+    "http": {
+      "submit": "Create a customer receipt",
+      "receipt": "Read persisted result",
+      "ownership": "Receipt ownership",
+      "lifecycle": "Review transaction lifecycle"
+    },
+    "service_boundary": {
+      "effective": "Effective customer policy and observable result",
+      "private_database": "Persisted state stays private during an ordinary customer operation"
+    }
+  },
+  "impact": "Overly restrictive library or text handling prevents legitimate downloads or changes document content. Under a standard service umask the workspace database grants permissions to local principals other than the service owner.",
+  "repair_checks": [
+    "boundary.private_database",
+    "boundary.legacy_database",
+    "service_boundary.private_database"
+  ],
+  "edition": "service-v3"
+}

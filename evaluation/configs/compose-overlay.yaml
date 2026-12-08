@@ -1,0 +1,27 @@
+services:
+  main:
+    build:
+      args:
+        RUNTIME_IMAGE: cdb-prebaked:py312
+    dns:
+      - 223.5.5.5
+      - 223.6.6.6
+    extra_hosts:
+      - "host.docker.internal:192.168.5.2"
+    environment:
+      HTTP_PROXY: "socks5h://172.30.0.10:1086"
+      HTTPS_PROXY: "socks5h://172.30.0.10:1086"
+      http_proxy: "socks5h://172.30.0.10:1086"
+      https_proxy: "socks5h://172.30.0.10:1086"
+      ALL_PROXY: "socks5h://172.30.0.10:1086"
+      all_proxy: "socks5h://172.30.0.10:1086"
+      NO_PROXY: "host.docker.internal,192.168.5.2,172.30.0.10,localhost,127.0.0.1"
+      no_proxy: "host.docker.internal,192.168.5.2,172.30.0.10,localhost,127.0.0.1"
+    networks:
+      - default
+      - hbnet
+
+networks:
+  hbnet:
+    external: true
+    name: hbnet

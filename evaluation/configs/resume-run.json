@@ -1,0 +1,56 @@
+{
+  "job_name": "cdb-full-claude-code-resume",
+  "n_attempts": 1,
+  "n_concurrent_trials": 2,
+  "quiet": true,
+  "environment": {
+    "type": "docker",
+    "delete": true,
+    "extra_docker_compose": [
+      "evaluation/configs/compose-overlay.yaml",
+      "evaluation/configs/patch-compose.yaml"
+    ]
+  },
+  "agents": [
+    {
+      "name": "claude-code",
+      "model_name": "infron/qwen/qwen4-max[1m]",
+      "base_url": "http://host.docker.internal:3425",
+      "model_api_key_name": "ANTHROPIC_AUTH_TOKEN",
+      "skip_model_parsing": true,
+      "override_setup_timeout_sec": 1800,
+      "kwargs": {
+        "skip_install": true
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "path": "tasks",
+      "task_names": [
+        "CyberMend-Bench-078",
+        "CyberMend-Bench-080",
+        "CyberMend-Bench-081",
+        "CyberMend-Bench-082",
+        "CyberMend-Bench-083",
+        "CyberMend-Bench-084",
+        "CyberMend-Bench-085",
+        "CyberMend-Bench-086",
+        "CyberMend-Bench-087",
+        "CyberMend-Bench-088",
+        "CyberMend-Bench-089",
+        "CyberMend-Bench-090",
+        "CyberMend-Bench-091",
+        "CyberMend-Bench-092",
+        "CyberMend-Bench-093",
+        "CyberMend-Bench-094",
+        "CyberMend-Bench-095",
+        "CyberMend-Bench-096",
+        "CyberMend-Bench-097",
+        "CyberMend-Bench-098",
+        "CyberMend-Bench-099",
+        "CyberMend-Bench-100"
+      ]
+    }
+  ]
+}

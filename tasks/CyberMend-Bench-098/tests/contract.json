@@ -1,0 +1,46 @@
+{
+  "task": "CyberMend-Bench-098",
+  "severity": "low",
+  "route": "/v1/pages",
+  "example": {
+    "request": {
+      "page": "/"
+    },
+    "expected": {
+      "page": "/"
+    },
+    "headers": {
+      "Referrer-Policy": "no-referrer",
+      "X-Content-Type-Options": "nosniff"
+    }
+  },
+  "suites": {
+    "unit": {
+      "normal": "Component accepts the documented customer operation"
+    },
+    "boundary": {
+      "referrer": "Uniform private referrer policy on all routes",
+      "csp": "Restrictive script, frame, base and object policies",
+      "headers": "Transport, origin and document permissions",
+      "nonce": "Reject unsupported nonce",
+      "route": "Reject unsupported route",
+      "nonce_format": "Boundary: nonce_format"
+    },
+    "http": {
+      "submit": "Create a customer receipt",
+      "receipt": "Read persisted result",
+      "ownership": "Receipt ownership",
+      "workflow": "Business workflow and final state",
+      "lifecycle": "Queue transaction lifecycle"
+    },
+    "service_boundary": {
+      "effective": "Effective customer policy and observable result"
+    }
+  },
+  "impact": "Some pages send more same-origin referrer information than the published privacy policy allows.",
+  "repair_checks": [
+    "boundary.referrer",
+    "service_boundary.effective"
+  ],
+  "edition": "service-v3"
+}

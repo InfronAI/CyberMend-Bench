@@ -1,0 +1,21 @@
+{
+  "task": "CyberMend-Bench-112",
+  "digest": "7144679a009d4b0969e18c0fa3af3bbf17ce851ca03de6071d029ec72bb9f721",
+  "initial_failures": [
+    "boundary.private_receipt",
+    "boundary.tls_port",
+    "service_boundary.effective",
+    "service_boundary.private_receipts"
+  ],
+  "reference_passed": true,
+  "partial_repair_failures": {
+    "security_only": [
+      "boundary.tls_port",
+      "service_boundary.effective"
+    ],
+    "primary_only": [
+      "boundary.private_receipt",
+      "service_boundary.private_receipts"
+    ]
+  }
+}

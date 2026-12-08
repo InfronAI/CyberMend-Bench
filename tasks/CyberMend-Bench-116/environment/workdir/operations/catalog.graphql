@@ -1,0 +1,4 @@
+query Catalog($id: ID!) {
+  release(id: $id) { ...PublicRelease }
+}
+fragment PublicRelease on Release { id label: title }

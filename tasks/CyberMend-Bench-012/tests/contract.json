@@ -1,0 +1,48 @@
+{
+  "task": "CyberMend-Bench-012",
+  "severity": "low",
+  "route": "/v1/publications",
+  "example": {
+    "request": {
+      "byline": "Ada",
+      "text": "July",
+      "link": "https://profile.polyvor.test/news"
+    },
+    "expected": {
+      "html": "<article><a href=\"https://profile.polyvor.test/news\" rel=\"noopener noreferrer\"><b>Ada</b></a><p>July</p></article>"
+    },
+    "headers": {}
+  },
+  "suites": {
+    "unit": {
+      "normal": "Component accepts the documented customer operation"
+    },
+    "boundary": {
+      "canonical": "HTTPS default port and host case",
+      "encoding": "Encode authors, body text and link attributes",
+      "scheme": "Link policy: scheme",
+      "relative": "Link policy: relative",
+      "external": "Link policy: external",
+      "userinfo": "Link policy: userinfo",
+      "fragment": "Link policy: fragment",
+      "private_receipt": "HTTP handler prohibits storage of an authenticated receipt"
+    },
+    "http": {
+      "submit": "Create a customer receipt",
+      "receipt": "Read persisted result",
+      "ownership": "Receipt ownership",
+      "lifecycle": "Retry transaction lifecycle"
+    },
+    "service_boundary": {
+      "effective": "Effective customer policy and observable result",
+      "trusted_link": "A registered HTTPS origin with an explicit default port publishes a working link",
+      "private_receipts": "Both creation and retrieval of private representations prohibit user-agent storage"
+    }
+  },
+  "impact": "The publisher rejects permitted HTTPS links on a trusted origin. Authenticated receipt responses omit a storage prohibition, allowing a user agent to retain a private representation.",
+  "repair_checks": [
+    "boundary.private_receipt",
+    "service_boundary.private_receipts"
+  ],
+  "edition": "service-v3"
+}

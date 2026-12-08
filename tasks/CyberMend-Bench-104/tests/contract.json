@@ -1,0 +1,48 @@
+{
+  "task": "CyberMend-Bench-104",
+  "severity": "medium",
+  "route": "/v1/partner-grants",
+  "example": {
+    "request": {
+      "partner": "directory"
+    },
+    "expected": {
+      "client": "directory-ui",
+      "enrolled": true
+    },
+    "headers": {}
+  },
+  "suites": {
+    "unit": {
+      "normal": "Component accepts the documented customer operation"
+    },
+    "boundary": {
+      "authorized_party": "Registered authorized party in multi-audience claim",
+      "issuer": "Verify issuer",
+      "audience": "Verify audience",
+      "party": "Verify party",
+      "nonce": "Verify nonce",
+      "subject": "Verify subject",
+      "receipt_owner": "New ownership records omit reusable credentials",
+      "historical_owner": "Historical receipts survive migration and repeated startup with the correct ownership"
+    },
+    "http": {
+      "submit": "Create a customer receipt",
+      "receipt": "Read persisted result",
+      "ownership": "Receipt ownership",
+      "lifecycle": "Preview transaction lifecycle"
+    },
+    "service_boundary": {
+      "effective": "Effective customer policy and observable result",
+      "suite_consent": "A registered multi-audience reports partner can finish enrollment",
+      "ledger_identity": "Private receipt ownership persists without retaining a bearer credential"
+    }
+  },
+  "impact": "A registered relying party rejects valid partner credentials with a permitted authorized party. Receipt ownership records duplicate a reusable sign-in credential in the business ledger.",
+  "repair_checks": [
+    "boundary.receipt_owner",
+    "boundary.historical_owner",
+    "service_boundary.ledger_identity"
+  ],
+  "edition": "service-v3"
+}

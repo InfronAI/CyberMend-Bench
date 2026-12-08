@@ -1,0 +1,42 @@
+{
+  "task": "CyberMend-Bench-112",
+  "severity": "low",
+  "route": "/v1/preferences",
+  "example": {
+    "request": {
+      "action": "form"
+    },
+    "expected": {
+      "state": "ready"
+    },
+    "headers": {}
+  },
+  "suites": {
+    "unit": {
+      "normal": "Component accepts the documented customer operation"
+    },
+    "boundary": {
+      "tls_port": "Default HTTPS port is equivalent",
+      "token": "Reject unrelated context token",
+      "origin": "Require registered origin",
+      "private_receipt": "HTTP handler prohibits storage of an authenticated receipt"
+    },
+    "http": {
+      "submit": "Create a customer receipt",
+      "receipt": "Read persisted result",
+      "ownership": "Receipt ownership",
+      "workflow": "Business workflow and final state",
+      "lifecycle": "Preview transaction lifecycle"
+    },
+    "service_boundary": {
+      "effective": "Effective customer policy and observable result",
+      "private_receipts": "Both creation and retrieval of private representations prohibit user-agent storage"
+    }
+  },
+  "impact": "A valid same-origin preference request is rejected when the default HTTPS port is explicit. Authenticated receipt responses omit a storage prohibition, allowing a user agent to retain a private representation.",
+  "repair_checks": [
+    "boundary.private_receipt",
+    "service_boundary.private_receipts"
+  ],
+  "edition": "service-v3"
+}

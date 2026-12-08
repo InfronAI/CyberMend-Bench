@@ -1,0 +1,3 @@
+query CatalogCard($id: ID!) {
+  card: release(id: $id) { id title }
+}

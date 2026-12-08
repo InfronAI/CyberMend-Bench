@@ -1,0 +1,12 @@
+{
+  "catalog.graphql": [
+    "catalog:read"
+  ],
+  "editorial.graphql": [
+    "catalog:read",
+    "catalog:annotate"
+  ],
+  "card.graphql": [
+    "catalog:read"
+  ]
+}

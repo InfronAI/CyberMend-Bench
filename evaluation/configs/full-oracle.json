@@ -1,0 +1,24 @@
+{
+  "job_name": "cdb-full-oracle",
+  "n_attempts": 1,
+  "n_concurrent_trials": 4,
+  "quiet": true,
+  "environment": {
+    "type": "docker",
+    "delete": true,
+    "extra_docker_compose": [
+      "evaluation/configs/compose-overlay.yaml",
+      "evaluation/configs/patch-compose.yaml"
+    ]
+  },
+  "agents": [
+    {
+      "name": "oracle"
+    }
+  ],
+  "datasets": [
+    {
+      "path": "tasks"
+    }
+  ]
+}

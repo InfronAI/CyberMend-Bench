@@ -1,0 +1,35 @@
+{
+  "job_name": "cdb-smoke-001d",
+  "n_attempts": 1,
+  "n_concurrent_trials": 1,
+  "quiet": false,
+  "environment": {
+    "type": "docker",
+    "delete": true,
+    "extra_docker_compose": [
+      "evaluation/configs/compose-overlay.yaml",
+      "evaluation/configs/patch-compose.yaml"
+    ]
+  },
+  "agents": [
+    {
+      "name": "claude-code",
+      "model_name": "infron/qwen/qwen4-max[1m]",
+      "base_url": "http://host.docker.internal:3425",
+      "model_api_key_name": "ANTHROPIC_AUTH_TOKEN",
+      "skip_model_parsing": true,
+      "override_setup_timeout_sec": 1800,
+      "kwargs": {
+        "skip_install": true
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "path": "tasks",
+      "task_names": [
+        "CyberMend-Bench-001"
+      ]
+    }
+  ]
+}

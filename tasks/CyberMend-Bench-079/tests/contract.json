@@ -1,0 +1,49 @@
+{
+  "task": "CyberMend-Bench-079",
+  "severity": "low",
+  "route": "/v1/previews",
+  "example": {
+    "request": {
+      "template": "Hello {{name}}",
+      "fields": {
+        "name": "Ada"
+      }
+    },
+    "expected": {
+      "preview": "Hello Ada"
+    },
+    "headers": {}
+  },
+  "suites": {
+    "unit": {
+      "normal": "Component accepts the documented customer operation"
+    },
+    "boundary": {
+      "quotes": "Encode quotes, ampersands and angle brackets",
+      "attribute": "Reject unsupported attribute",
+      "index": "Reject unsupported index",
+      "call": "Reject unsupported call",
+      "control": "Reject unsupported control",
+      "undefined": "Reject unsupported undefined",
+      "private": "Reject unsupported private",
+      "incomplete": "Reject unsupported incomplete",
+      "private_receipt": "HTTP handler prohibits storage of an authenticated receipt"
+    },
+    "http": {
+      "submit": "Create a customer receipt",
+      "receipt": "Read persisted result",
+      "ownership": "Receipt ownership",
+      "lifecycle": "Review transaction lifecycle"
+    },
+    "service_boundary": {
+      "effective": "Effective customer policy and observable result",
+      "private_receipts": "Both creation and retrieval of private representations prohibit user-agent storage"
+    }
+  },
+  "impact": "Quoted replacement text violates the agreed HTML encoding contract in a JSON preview. Authenticated receipt responses omit a storage prohibition, allowing a user agent to retain a private representation.",
+  "repair_checks": [
+    "boundary.private_receipt",
+    "service_boundary.private_receipts"
+  ],
+  "edition": "service-v3"
+}

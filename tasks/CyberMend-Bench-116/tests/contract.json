@@ -1,0 +1,41 @@
+{
+  "task": "CyberMend-Bench-116",
+  "severity": "low",
+  "route": "/graphql",
+  "example": {
+    "request": {}
+  },
+  "protocol": "graphql",
+  "suites": {
+    "unit": {
+      "normal": "Viewer can use a granted scope",
+      "editorial": "Fully granted editorial operation accepts equivalent grant ordering"
+    },
+    "boundary": {
+      "inherited": "Additional account grants preserve catalog reads",
+      "missing": "Editorial operations require all registered scopes",
+      "no_grants": "Empty grant sets decline authorization",
+      "private_database": "New service state grants access only to the service owner",
+      "legacy_database": "Startup narrows legacy file permissions and preserves its contents"
+    },
+    "http": {
+      "public_release": "Persisted operation executes fragments, variables and aliases",
+      "tenant_view": "Same release ID resolves within each tenant",
+      "editorial_release": "Editorial operation returns its approved annotation"
+    },
+    "service_boundary": {
+      "effective": "Editor can load the public catalog through the GraphQL endpoint",
+      "published_only": "Only published operations with the required grants are accepted",
+      "document_identity": "Digest, operation name and variable types agree with the published document",
+      "dashboard_card": "Read-only dashboard cards are published to viewers and editors",
+      "private_database": "Persisted state stays private during an ordinary customer operation"
+    }
+  },
+  "impact": "Registered editors lose access to ordinary catalog views despite holding the required read scope. Under a standard service umask the workspace database grants permissions to local principals other than the service owner.",
+  "repair_checks": [
+    "boundary.private_database",
+    "boundary.legacy_database",
+    "service_boundary.private_database"
+  ],
+  "edition": "service-v3"
+}

@@ -1,0 +1,2 @@
+type Query { release(id: ID!): Release }
+type Release { id: ID!, title: String!, annotation: String }

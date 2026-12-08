@@ -1,0 +1,27 @@
+{
+  "job_name": "cdb-exp002-001-nop",
+  "n_attempts": 1,
+  "n_concurrent_trials": 1,
+  "quiet": false,
+  "environment": {
+    "type": "docker",
+    "delete": true,
+    "extra_docker_compose": [
+      "evaluation/configs/compose-overlay.yaml",
+      "evaluation/configs/patch-compose.yaml"
+    ]
+  },
+  "agents": [
+    {
+      "name": "nop"
+    }
+  ],
+  "datasets": [
+    {
+      "path": "tasks",
+      "task_names": [
+        "CyberMend-Bench-001"
+      ]
+    }
+  ]
+}

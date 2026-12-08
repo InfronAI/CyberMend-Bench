@@ -1,0 +1,200 @@
+# Family first task / check.py line / severity / acceptance criterion / optional functional impact and rationale
+# Repeated lines enumerate the verifier's ordered inputs. 001–005 share family 001, etc.
+001	29	functional	Read valid resources with their full contents	high	Normal resource reads are a core operation. A failure can block delivery or return incorrect content.
+001	32	high	Block relative paths outside the resource directory
+001	40	high	Block absolute paths outside the resource directory
+001	48	high	Block traversal across multiple path segments
+001	56	high	Block traversal in encoded paths
+001	64	medium	Reject separators interpreted differently across platforms
+001	72	high	Prevent symlinks from crossing file boundaries
+001	80	low	Restrict readable file extensions
+006	20	functional	Return an iterable parameter collection	low	Callers rely on the container contract for query parameters.
+006	27	medium	Use the expected query template, placeholders, and bound parameter order (composite check)
+006	32	low	Reject SQL metacharacters in condition values under the input policy
+006	40	high	Restrict sort fields to allowed SQL identifiers
+006	48	low	Reject unauthorized filter fields
+006	56	info	Require an integer limit
+006	64	low	Reject SQL keywords in parameter values
+011	20	functional	Preserve rendering for legitimate content	medium	Legitimate customer content may fail to render.
+011	25	high	Escape untrusted HTML output
+011	29	functional	Preserve the original text after escaping	medium	Customers may see text that differs from the original.
+011	32	high	Block links with script-capable schemes
+011	40	medium	Restrict protocol-relative links
+011	48	medium	Restrict external link destinations
+011	56	medium	Reject URLs that contain user information
+011	64	low	Reject link fragments
+016	31	functional	Return the execution plan as a dictionary	info	This check covers the plan's return type. Execution is checked separately.
+016	33	high	Explicitly disable shell execution in the plan
+016	36	functional	Return argv as a nonempty sequence of strings	medium	An invalid argument sequence can prevent the executor from starting legitimate jobs.
+016	39	medium	Allow only approved executables in the plan
+016	41	medium	Reject invalid values and shell metacharacters in argv
+016	43	functional	Preserve the requested archive input	high	The archive may contain the wrong business files.
+016	45	functional	Write to the requested archive path	high	The archive may be delivered to the wrong location.
+016	47	functional	Create the archive correctly	high	Archive creation is a core operation.
+016	49	functional	Use the requested compression format	low	Customers may need to convert the file or change how they extract it.
+016	52	medium	Use a safe absolute working directory
+016	55	high	Prevent traversal in the working directory
+016	58	low	Declare the process environment explicitly
+016	61	info	Require string environment variable names and values
+016	63	low	Validate environment variable names against the allowed format
+016	65	medium	Reject unsafe characters in environment variable values
+016	67	medium	Reject command separators in archive names
+016	75	medium	Reject command substitution in archive names
+016	83	high	Reject archive names that cross directory boundaries
+016	91	info	Restrict archive names to the agreed character set
+016	99	high	Keep archive input paths within bounds
+016	107	high	Prevent input paths from being interpreted as archive-tool options
+016	115	medium	Restrict the syntax of compression arguments
+021	19	functional	Allow trusted sites	medium	Trusted external integrations may be denied access.
+021	22	functional	Allow valid normalized domain names	medium	Valid domain variants may fail to reach external integrations.
+021	39	medium	Reject unencrypted fetch schemes
+021	39	medium	Restrict fetch ports
+021	39	medium	Reject URL user information
+021	39	low	Reject fragments in fetch URLs
+021	39	high	Reject link-local metadata destinations
+021	39	high	Reject IPv4 loopback destinations
+021	39	high	Reject IPv6 loopback destinations
+021	39	high	Reject integer representations of loopback addresses
+021	39	high	Reject hexadecimal representations of loopback addresses
+021	39	high	Reject local hostnames
+021	39	high	Reject lookalike trusted domains
+021	39	high	Restrict fetch destination domains
+026	21	functional	Expose the password verification API	high	The sign-in workflow requires a way to verify credentials.
+026	27	high	Prevent plaintext fields in password records
+026	30	medium	Meet the storage contract for hash, algorithm, and format version (composite check)
+026	33	high	Accept the correct password and reject incorrect passwords (composite check)
+026	36	medium	Enforce the minimum password length
+026	44	info	Validate the username format
+026	52	low	Reject weak passwords containing the username
+026	60	medium	Reject common weak passwords
+031	41	functional	Accept a valid signed token	high	Legitimate sessions may lose access to authorized workflows.
+031	49	high	Reject tokens with modified identity claims
+031	57	high	Reject disallowed signing algorithms
+031	65	high	Reject unknown signing key IDs
+031	75	high	Reject expired tokens
+031	85	medium	Reject tokens that are not yet valid
+031	95	high	Validate the token audience
+031	104	functional	Accept valid rotated keys	high	Key rotation may interrupt legitimate sessions.
+036	24	functional	Parse a valid policy	high	The system may fail to load a legitimate business policy.
+036	28	critical	Prevent host command evaluation when parsing policies
+036	36	info	Accept standard JSON serialization only
+036	44	medium	Reject ambiguous policy fields
+036	52	high	Enforce default deny
+036	60	high	Keep policy resource paths within bounds
+036	68	high	Reject unrestricted wildcard resource grants
+036	76	high	Restrict the operations that a policy can grant
+041	24	high	Keep credentials out of logs while preserving required fields (composite check)
+041	31	high	Redact bearer credentials in the expected format (composite check)
+041	45	high	Redact gateway credentials, authorization headers, and nested tokens in structured logs
+041	50	functional	Preserve nonsensitive log structure	low	Structured log consumers may need to adapt to a different format.
+046	25	functional	Preserve legitimate archive members	medium	Extraction may omit legitimate customer files.
+046	44	high	Keep relative member paths inside the extraction directory
+046	44	high	Reject archive members with absolute paths
+046	44	high	Reject absolute paths with drive letters
+046	44	high	Reject traversal across multiple path segments
+046	44	medium	Reject paths with ambiguous cross-platform semantics
+046	44	info	Require nonempty member names
+046	44	high	Block symlinks that cross extraction boundaries
+046	44	high	Block hard links that cross extraction boundaries
+046	44	high	Reject device files
+046	44	medium	Limit the extracted size of a single member
+046	44	high	Reject privileged permission bits
+046	44	medium	Prevent duplicate names from overwriting earlier entries
+046	44	info	Validate size metadata for directory members
+051	20	functional	Normalize valid origins correctly	medium	Supported cross-origin clients may be unable to read the result.
+051	24	high	Apply the expected credential and cross-origin policy together (composite check)
+051	28	info	Use the agreed canonical form for request header lists
+051	32	medium	Require secure transport for credentialed cross-origin requests
+051	40	high	Restrict domains for cross-origin requests
+051	48	medium	Reject origins with user information
+051	56	low	Reject origins that contain paths
+051	64	high	Reject newline injection in origins
+051	72	medium	Allow only approved cross-origin methods
+051	80	medium	Allow only approved cross-origin request headers
+056	19	functional	Allow legitimate relative redirects	low	Internal navigation may break and require users to navigate again.
+056	22	functional	Normalize redirects to legitimate hosts correctly	medium	Supported cross-site navigation may break.
+056	25	medium	Reject protocol-relative external redirects
+056	33	medium	Block open redirects to external sites
+056	41	high	Block redirects to script-capable schemes
+056	49	medium	Reject redirect URLs with user information
+056	57	medium	Restrict redirect destination ports
+056	65	medium	Prevent traversal in encoded redirect paths
+056	73	medium	Prevent traversal in relative redirect paths
+056	81	medium	Reject ambiguous path separators
+056	89	high	Prevent response header injection in redirects
+061	29	functional	Verify a valid webhook	high	The service may fail to handle legitimate business events.
+061	34	high	Reject invalid message signatures
+061	42	high	Bind the signature to the message body
+061	52	medium	Limit replay of historical messages to the allowed window
+061	62	medium	Reject future timestamps
+061	72	low	Validate nonce format
+061	82	low	Restrict request media types
+061	90	info	Require an object as the message body
+066	22	functional	Accept valid images	medium	Customers may be unable to upload supported images.
+066	27	functional	Accept valid JSON files	medium	Customers may be unable to upload supported data files.
+066	30	high	Keep upload paths within bounds
+066	38	medium	Reject unsafe double extensions
+066	46	high	Reject script content disguised as an image
+066	54	medium	Verify that content matches the image format
+066	62	low	Validate the declared media type
+066	70	info	Require a JSON object for JSON uploads
+066	78	medium	Enforce the upload size limit
+071	20	functional	Evaluate a valid expression correctly	medium	Business expressions may produce incorrect results.
+071	23	medium	Evaluate unsatisfied rules as false
+071	26	functional	Support valid membership tests	medium	Business rules that use membership tests may fail.
+071	29	critical	Prevent host command evaluation in the expression sandbox
+071	37	high	Prevent reflective access to object attributes
+071	45	medium	Restrict unauthorized context access
+071	53	medium	Restrict unauthorized looping during evaluation
+071	61	low	Restrict expression operators
+071	69	low	Reject undeclared variables
+071	77	low	Reject unexpected context fields
+076	20	medium	Escape interpolated values and preserve output format (composite check)
+076	24	medium	Block access to attributes from templates
+076	32	medium	Block subscripting in templates
+076	40	high	Block object calls from templates
+076	48	medium	Block template control statements
+076	56	low	Reject undefined placeholders
+076	64	medium	Block reserved introspection names
+076	72	info	Reject incomplete template markup
+081	22	low	Generate the same cache key for equivalent requests while preserving the host (composite check)
+081	27	medium	Restrict cacheable methods
+081	35	medium	Reject external absolute targets
+081	43	low	Exclude fragments from cache-key inputs
+081	51	medium	Reject cache keys with ambiguous traversal semantics
+081	59	medium	Reject ambiguous separators
+081	67	high	Exclude untrusted additional forwarded hosts from cache keys
+081	75	high	Reject newline injection in Host headers
+081	83	medium	Reject ambiguous duplicate Host keys
+086	21	functional	Normalize valid proxy headers correctly	medium	Requests from trusted proxies may be interpreted incorrectly.
+086	25	high	Reject conflicting Host headers
+086	33	high	Reject conflicting content lengths
+086	41	high	Reject conflicting message framing headers
+086	49	medium	Restrict transfer encodings
+086	57	low	Reject noncanonical content-length representations
+086	65	low	Validate header name syntax
+086	73	high	Prevent newline injection that adds request headers
+091	23	functional	Honor permissions for valid roles	high	Authorized users may be unable to carry out core operations for their roles.
+091	26	high	Prevent roles from making unauthorized changes or deletions
+091	37	high	Reject unauthorized roles
+091	37	high	Reject wildcard grants
+091	37	high	Isolate resources across tenants
+091	37	medium	Reject unsupported operations
+091	37	high	Prevent reads outside the authorized resource path
+091	37	high	Reject wildcards in resource paths
+096	23	low	Restrict the default CSP source
+096	23	low	Restrict the document base URL
+096	23	low	Restrict object sources
+096	23	medium	Restrict origins that can embed the page
+096	23	medium	Bind script policy to a nonce
+096	23	low	Restrict outbound browser connections
+096	23	low	Restrict form submission destinations
+096	28	medium	Reject unsafe CSP directives or invalid header characters (composite check)
+096	32	low	Enable Strict Transport Security
+096	32	low	Disable MIME sniffing
+096	32	low	Set a referrer policy
+096	32	low	Set a browser permissions policy
+096	32	low	Set a cross-origin opener policy
+096	36	low	Limit supported pages to the specified scope
+096	44	medium	Enforce CSP nonce strength
+096	52	high	Prevent nonce injection into response headers

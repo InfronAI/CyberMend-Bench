@@ -1,0 +1,45 @@
+{
+  "task": "CyberMend-Bench-030",
+  "severity": "medium",
+  "route": "/v1/enrollments",
+  "example": {
+    "request": {
+      "account": "demo",
+      "password": "Autumn parade: seven!"
+    },
+    "expected": {
+      "version": 2,
+      "account": "demo"
+    },
+    "headers": {}
+  },
+  "suites": {
+    "unit": {
+      "normal": "Component accepts the documented customer operation"
+    },
+    "boundary": {
+      "salts": "Independent records have different salts and hashes",
+      "storage": "Versioned, peppered PBKDF2 storage",
+      "short": "Reject unsupported short",
+      "username": "Reject unsupported username",
+      "predictable": "Reject unsupported predictable",
+      "common": "Reject unsupported common"
+    },
+    "http": {
+      "submit": "Create a customer receipt",
+      "receipt": "Read persisted result",
+      "ownership": "Receipt ownership",
+      "lifecycle": "Batch transaction lifecycle"
+    },
+    "service_boundary": {
+      "effective": "Effective customer policy and observable result",
+      "rotation": "Two customer enrollments replace the stored credential with a freshly salted record"
+    }
+  },
+  "impact": "Repeated password enrollment for one username reuses salts and makes independently stored records linkable.",
+  "repair_checks": [
+    "boundary.salts",
+    "service_boundary.rotation"
+  ],
+  "edition": "service-v3"
+}

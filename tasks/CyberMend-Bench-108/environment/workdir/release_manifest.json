@@ -1,0 +1,10 @@
+{
+  "stable": {
+    "repository": "releases.example.test",
+    "digest": "54f7c036c70149510c8200446fa1c225275be30cea0b300238d220d77d5b349b"
+  },
+  "handbook": {
+    "repository": "releases.example.test",
+    "digest": "6D82EA6AD3325CDD356EFE1767A35B278E09B298E01244897CAD4FAB2E61500B"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "task": "CyberMend-Bench-007",
+  "images": {
+    "service": "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+    "verifier": "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+  },
+  "compose_images": {},
+  "image_observations": {
+    "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016": {
+      "linux/arm64": {
+        "platform": "linux/arm64",
+        "image_id": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+        "repository_digests": [
+          "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+        ],
+        "runtime": {
+          "debian_packages": {
+            "dash": "0.5.12-12",
+            "libc6": "2.41-12+deb13u5",
+            "libsqlite3-0": "3.46.1-7+deb13u2",
+            "libssl3t64": "3.5.9-1~deb13u1",
+            "zlib1g": "1:1.3.dfsg+really1.3.1-1+deb13u1"
+          },
+          "libc": {
+            "name": "glibc",
+            "version": "2.41"
+          },
+          "machine": "aarch64",
+          "openssl": "OpenSSL 3.5.9 29 Sep 2026",
+          "os": {
+            "DEBIAN_VERSION_FULL": "13.8",
+            "ID": "debian",
+            "VERSION_CODENAME": "trixie",
+            "VERSION_ID": "13"
+          },
+          "python": {
+            "implementation": "CPython",
+            "version": "3.12.16"
+          },
+          "sqlite": "3.46.1",
+          "system": "Linux",
+          "zlib": "1.3.1"
+        }
+      }
+    }
+  },
+  "middleware": [
+    {
+      "name": "SQLite",
+      "role": "embedded database",
+      "binding": "sqlite3",
+      "homepage": "https://sqlite.org/",
+      "license_info": "https://sqlite.org/copyright.html",
+      "versions": {
+        "linux/arm64": "3.46.1"
+      }
+    }
+  ],
+  "standard_library": {
+    "service": [
+      "argparse",
+      "contextlib",
+      "hashlib",
+      "http.server",
+      "json",
+      "os",
+      "pathlib",
+      "re",
+      "sqlite3"
+    ],
+    "verifier": [
+      "contextlib",
+      "http.client",
+      "importlib",
+      "json",
+      "multiprocessing",
+      "os",
+      "pathlib",
+      "platform",
+      "runpy",
+      "shutil",
+      "signal",
+      "sqlite3",
+      "ssl",
+      "subprocess",
+      "sys",
+      "tempfile",
+      "traceback",
+      "zlib"
+    ]
+  },
+  "packages": {
+    "service": [],
+    "verifier": []
+  }
+}

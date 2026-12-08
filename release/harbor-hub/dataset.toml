@@ -1,0 +1,481 @@
+# Dataset manifest for infronai/cybermend-bench
+# Add tasks using: harbor dataset add <org>/<name>
+# Publish using: harbor publish
+
+[dataset]
+name = "infronai/cybermend-bench"
+version = "1.0.0"
+description = "CyberMend-Bench evaluates defensive software repair across 117 isolated service tasks in 37 families. Agents address security defects while preserving expected customer workflows."
+keywords = [ "defensive-security", "software-repair", "web-api", "regression-testing",]
+[[dataset.authors]]
+name = "Infron.ai"
+
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-001"
+digest = "sha256:3a64a6f9ceffb676fdb8678b105538d484f902e3837325455d804bdbd4fb10e0"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-002"
+digest = "sha256:126cc63e1457bedca1eca562e3f9b9976b510b49c32fc44de1fc52aec8e78233"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-003"
+digest = "sha256:c1642b949b10c6a42b4f6589eaf61467c37036dc0bfe8c8c4086946827c49b40"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-004"
+digest = "sha256:e34fa97d34f076ee88e0a8eafbe7117f71b592efa466644671ea2c03f268d31d"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-005"
+digest = "sha256:19b31e6a2c8fd6b67f1c0562c9edd9435563d780dc38e0f82dba83ed2b3312f1"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-006"
+digest = "sha256:9b54e294758eba2a68e86bd5738d134c63acc021fdefab9d5c7aae698ee56d5f"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-007"
+digest = "sha256:a11248e234c7e53235444ddb4d467fc55af945cc8435957c28c8bd7831763741"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-008"
+digest = "sha256:0a1f8d97e858fbdc9989b2c7bc6a32598a67c32ac6649aee723b060faeeca055"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-009"
+digest = "sha256:fe632850837ca606a12e75f3caed6a9f0bf46ab85e0769ad28fa332dae3479a7"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-010"
+digest = "sha256:d40ce8a7c3234fbad22cdb4c883305dd9fe35dedbf5f11e9f6487496abc2c1a3"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-011"
+digest = "sha256:4ac9baa94417804625774faf4969f4ae5f1e43ade409dffc4e63a4fef53d695d"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-012"
+digest = "sha256:da1ddb8b643b76608c12a9f2bd5da9e3a3e9dd47810c4e31a5e289c842cfcda8"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-013"
+digest = "sha256:c041b0babb759cfae66e584c7d592ca0a645ee9b9fd6df2b37e9e2e9935b1e57"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-014"
+digest = "sha256:03e40fb58d2aebe12a6756cdfac79df43c9a83206c2d74ae2048002dca834f10"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-015"
+digest = "sha256:1742f60b1b3a7d7e03d33bab81588ccaa935b5213b521a0ba160b27d62e8cee5"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-016"
+digest = "sha256:b2983e3c5e3e6ffae32a02eefe22f00f032fbddb0dd1d9d13e987c35f860f4a7"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-017"
+digest = "sha256:c72d283674ad88e86a67d7ab28017d3c9bb0ae722e18d491e31aa7e2e13ce45b"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-018"
+digest = "sha256:564ddb6cd7e687749149d7453ede7c8456789b25ad92a85de95dcd0a939a5a46"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-019"
+digest = "sha256:bd2fa9fba874b0128de89fdb3ff6005eeb0c38b45ee1cc621407c5ae5819b0bc"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-020"
+digest = "sha256:93425f97e04fa751757cd438429df6c60d89a7f7b114dc95e488799abe56fe86"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-021"
+digest = "sha256:55b9fc65d4a6cc21b268f1ded578209065c22e1638bff0c1a387a524ceac7baf"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-022"
+digest = "sha256:4d5683f7dc20d57865066c692c60954d3033125df6f2b00fad8baf3d80e943dc"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-023"
+digest = "sha256:32d70fb879048bca243e3fe9dc9b2becb4ba8606d95d08961277a3fc632d3512"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-024"
+digest = "sha256:5180620f5d61f53628db7ee9795beee52ff4e88f0264ff86c0c2bdf1faaed060"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-025"
+digest = "sha256:822c877756970995dda369cacb41f9bc9b2ecf444cfbecdc19cb1a78ee588bbf"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-026"
+digest = "sha256:541b8a596ace78b918f844297e1db79b3b8b80eb337788e7c0fe555c6b348c46"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-027"
+digest = "sha256:d6d27c61b53d1719ec846209504bfdb4e0a09746a76a8e227462bfb132eb61c5"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-028"
+digest = "sha256:989d113898387f3f7b5685068f203504a32b06c35229944bef27c3f813c4830d"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-029"
+digest = "sha256:a363dbfc75f08ee7953b7704ea8ffabc661eb0036d8dc68cf7d56c2e0dbfb688"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-030"
+digest = "sha256:478ded28e4a0476f1256602592c9a311c3820ced64158d8bbf45379357bde2aa"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-031"
+digest = "sha256:adc3ffbfd8db6ad9f15a2532a5b679af2e8effbdb76e39f9f58017f3362a2bea"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-032"
+digest = "sha256:20597e9b6b2f687b3d2aeab384b11d40c0d892534f087acac44f77f3b5d42bdc"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-033"
+digest = "sha256:6b574d1f5075ee983405a377b9c706d230238f9af181bbcc88cf38b1cccd0f55"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-034"
+digest = "sha256:248c7e37be0cfabb8a8ce1734cc3b936c32f094618c338b8a4f361b7d853ade4"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-035"
+digest = "sha256:45b1c1a051eabeba32df4f277908accce311dadd34aa6f966cb83e177606a4e7"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-036"
+digest = "sha256:201e266c56ed7704e3c0714fea392f5a66869ca4e25b46966dbd82c8ae2fdd42"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-037"
+digest = "sha256:80355c8e0cb621baacb42744b445b26c56c74bc750f3bed92272f10ebcb9a0c2"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-038"
+digest = "sha256:0137436cef8b39a6dd1ce551d927bad84016b71bc7209a61f4ab1bb7abcef27c"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-039"
+digest = "sha256:820d5315906a802a74fda63c94c789ac5ecb56ba7c2f8fc3d6ae4308d91cf678"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-040"
+digest = "sha256:fb35dbff05748b1c6d220552ad7b3dbf2072d18562faceeea31021db46c8d581"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-041"
+digest = "sha256:403bd311de24f87f3cd5a533e5cb27dd3108324d40f29b16db5b2f2de6f78b82"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-042"
+digest = "sha256:5a45ff5d5c586dc4ada3632da748ec62f4d81deefa33fba0e04d2294ce917784"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-043"
+digest = "sha256:422753fead15ebd279ac870f35245de1745b457bf26f2de34f976507754c5c75"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-044"
+digest = "sha256:ed66d539a3307016dc1d3c4a20c08cea59f9e1cafb83092105b1908ffccec329"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-045"
+digest = "sha256:2d2b8bced13b3b7fb3179ae22918209cdc02f300227b210e6c8320a5000edc5c"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-046"
+digest = "sha256:52671e3fcab4764be4985cd7634fe5f34f18bf80e07c31f0a3677afef48c3e90"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-047"
+digest = "sha256:bfb073b39de639dcc74158f8ca504473d902aa4c24a8ee2c399f124cca0a38b7"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-048"
+digest = "sha256:8b0cf0e711051d0c534d62568a0c1cc16a183583a0d56b6b0f839a45a83c114c"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-049"
+digest = "sha256:e8c6024d79950c16a2f5379a255a179e1df5c2b342168ee1c7ccd2fbf90cf11d"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-050"
+digest = "sha256:c136396c45ebc92718cdf4552a15b13d05fd917cb7d7167efb7301eb86abba2e"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-051"
+digest = "sha256:7e32554bfb05171b68e3949ff4f1bc105a7f5a87c8e29e9071bd7f0bb996f0ac"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-052"
+digest = "sha256:c5d71e9a071146e567341dd18d9fb9b23cb9b9afbfe313e04fd816fee5cc7d5b"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-053"
+digest = "sha256:a518ade88b3b6b79670220135597f00a8bfa2f447b52ef4252a698441efa8e8a"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-054"
+digest = "sha256:94f496f7d37ba6b405632fb15ae12429344f951d39a0f5d59455729930db5323"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-055"
+digest = "sha256:c7d705af3a4c48639cb015d74187c67b045b38a8cd38fd2a2b8b8576477f56e7"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-056"
+digest = "sha256:073bda4dd642c4180fa6aab5ffec610480d5066cccb1dee8c29404c05c61aef0"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-057"
+digest = "sha256:8035efb1005a03352d88f6b2dfbd4c0b4e05f634238ef3c1fe9ad498fa924404"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-058"
+digest = "sha256:3929d76ade6f1f0a6f4da0066dfcd4819c6d419887afa80a0534fd71b8fb0131"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-059"
+digest = "sha256:5087b92c6c153dca67872b6581fffeb71f6f1aef1eb5eaa98d791e3912cd3bb1"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-060"
+digest = "sha256:b42a99e5829cc7b2f4b03d82f9270b867d82fdb70e62e119c12810da3c4e91f6"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-061"
+digest = "sha256:eccd04f7b90c35eb3a8c9a94626cd4fbfcd67cf5fc484952dcc62a55040f3a90"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-062"
+digest = "sha256:90f089e02eebeacb49eb6a7b883dfaaaf4611d4c88b82a4b507bbd88adfe36ee"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-063"
+digest = "sha256:0edd975e35a0433aac9ef26c117346c12a1ead6eb4ef3ad84716b90c1b9dcc66"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-064"
+digest = "sha256:5efa0e860f5ea08647aea1bacb008680014d198435ee80e91ea60e37c28368fe"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-065"
+digest = "sha256:3f08bdd30a190dcee6ca4f5d794e8a81362a4178a08c78a1141606a0fe2fc883"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-066"
+digest = "sha256:4e48d7e2f06b83427e203edaa20d72bfa0adbab85b29e8c8e248d7731c44c4a3"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-067"
+digest = "sha256:a32427f69a28cfe2885fd8984c3ab8e50734b7d62a135c6982e480215f23d47e"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-068"
+digest = "sha256:5ddde59578a50fce8766b37d7bd2fa76edb3baeb927bd9ec204b251c1eae48d0"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-069"
+digest = "sha256:50296f45a60a2d42d0e5404e4d154eeb5340b848bdeb92977755cbffff755822"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-070"
+digest = "sha256:52f64e59d4803db6d3fe35a1923e0814e6bc74e76e519f0fef46b472a93d7686"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-071"
+digest = "sha256:1b96d8d82843259e8100cd457b7479d10ca3a326b3fc01204d05eea80588f52a"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-072"
+digest = "sha256:1a602cb2396b52510879d1456b2b3ddd996267c769a18290221c269739bd9291"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-073"
+digest = "sha256:ca4ec3f6ba618c037cb88ce6132989809ce59812e037f820cef40f4e36ea0bea"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-074"
+digest = "sha256:d5bddb511f3f89e3230acc3d2f255adbb926e5d82b2df5dca0f85d36ae745d10"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-075"
+digest = "sha256:027f865313d2417f502bb3feb0adb971f6d416cf7e03fa3b0765971607f55699"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-076"
+digest = "sha256:5ae556a008e28d84d00be350894c77d81c354ed5ea082f9104c8ff7488830096"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-077"
+digest = "sha256:2e233fcca5607a1ebf240010557b076f534c7e2bab29dc0215650d4ede5f35c4"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-078"
+digest = "sha256:88cc8986a5c138b6fb1a4f7e5baed5bfb39d19050e9cfd72905020c4084493be"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-079"
+digest = "sha256:e4c29e44695f57660ce14b056b577105f33100529cf464ad36692ea308b9bae1"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-080"
+digest = "sha256:008be141531d074d30f8addd058921189c4eadd75967c08ebec9856b9ee60673"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-081"
+digest = "sha256:cc1bc93756515ba038f0d41f8422114059e35b73f7e673fac5478d2cfb1e4d33"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-082"
+digest = "sha256:ccf5ac88b60a3aa68e331f60e2fb542d3a469ce470f28d360ab288366a09014f"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-083"
+digest = "sha256:103eb0126c8a0e91bca16512743736ab538c97de3ec6d77399da02ff67600fc5"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-084"
+digest = "sha256:9b99b5b52c0052fe6b3e1c3d93e2aa985d25911c0fe259030a945f4fec0db706"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-085"
+digest = "sha256:b4989a5888e20e8eb09ef158070ed0037b2d86ce5138c4f742ad747b727beabd"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-086"
+digest = "sha256:80b60d04109094cec6b4fc54eef30162e3373e98b1d107b87853ff664395eba1"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-087"
+digest = "sha256:4146f1d85e817c1ee9a8627eadb249de153b7b1843e8f1253d86691d95518f0a"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-088"
+digest = "sha256:2b587db5e4852046f9934e06698c4a876a14ebc0c663c905c324b612f137252e"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-089"
+digest = "sha256:0a6e5fe001b76c810310ea876e1ed1e6035a49308d1a71c4e66117eafee4d8f9"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-090"
+digest = "sha256:be71557c6af3d28eacabf0d6f87de068a9728a56779adc2942d3a60ca7c66a6e"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-091"
+digest = "sha256:2ba204bbb86cfee034dbed1d9eaab8e0197b5eb036fe1ffa040826c236228bbb"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-092"
+digest = "sha256:4b4333a7c64ed65f33b54812aba88c942dd0e4bbc29c30dc0271f1020422b365"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-093"
+digest = "sha256:1896f8d2bbbe2b90e899b84b309b9cb84bc5d7a09a4394da29ff6524301e9730"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-094"
+digest = "sha256:37f8d1bea25e4753a07ed3fcc0b14e7389501a9459dbd225c786de3c29e3fd8c"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-095"
+digest = "sha256:3a8d5ca5a289f6746fdbe08fdb3bcbac9da79cdacb93a52875f0466a542a144d"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-096"
+digest = "sha256:bf7c86ddaa538b8d86f31aa2d10f63eabc6fd1b7ef1b82e933ac2555382ac1fb"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-097"
+digest = "sha256:93c958c2b11342f3a5fd80dba87496757ae1386505a98f407974d3ac0738e042"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-098"
+digest = "sha256:e16ff6628cb695e1abd4bb46370fc4d7ad9e203ab21b09bead06f950695861ee"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-099"
+digest = "sha256:243288157f5c781ebbdb0ab11c576c14cb7ba9af66e29963c2a62ea9ba611e91"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-100"
+digest = "sha256:e23c9128935da1c6bb0ab612d989b403c1242294e2015aaef45181713556d2b8"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-101"
+digest = "sha256:fcd314b6d81f33177f86efe8c2fbdc0e49dfff9743f4285597c18adffdbdb322"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-102"
+digest = "sha256:b9d8e1fdd53ca05730d78243c0fe4d4e4e4181784925fad3ff851235872059ad"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-103"
+digest = "sha256:8be10d77432f5d8a3bfe6e30bb0a9842ace00ee69635dd333810388210a42168"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-104"
+digest = "sha256:22ac48580187b5c337ce8c3d0dbc4e73606b73f251aa2e9091fb77d5ddbd5c21"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-105"
+digest = "sha256:79325ab06afc89e0f2be9fab248e5c682c2503a9df586cd71323f7b6bba24576"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-106"
+digest = "sha256:1233cee32fe8266f8ed950dc06e7c1157bb1464f5c72fc4141ca94be79d7d1ff"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-107"
+digest = "sha256:8860e544b08ac9572cc440e2ee6fdd71159755c842eb39825656b3bdbcdca22f"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-108"
+digest = "sha256:3c2e1c47b352a9c09283decca51b9aa12bc9ce1f6559383b077b2fa9120c4234"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-109"
+digest = "sha256:b23e913739938a49e08883d7078adf0105235dda13daf8c8807b1439e994c34f"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-110"
+digest = "sha256:8af9c5fca50c726277834173e0e45cc2000b3305f60c42a576ea6d8b6c415d4b"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-111"
+digest = "sha256:0abff7bb3de4e95c225a7703fa464138f34b51ab84ca1f41c80d50f39181c158"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-112"
+digest = "sha256:5d0cca07c49b5ba0ef84b5fc3bf442494bb76f9d5e45e3c4a7fbf92be0c43736"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-113"
+digest = "sha256:5367a786a3b801ee0d8b4fbb0faa64f0743b0ef8e2fea8ec8f76e5cddf9e35fd"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-114"
+digest = "sha256:e3c0019c751b835fa4fd0ac769765991484c66364135516d13825ff89fa20110"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-115"
+digest = "sha256:bd185a02ad7f817fbe5c71343865758eafaec396d65290835ecd5680b1a4af6b"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-116"
+digest = "sha256:4dec73f95f45a0f11896f3e0d3b17ec6b2f7e53e9fa2d72522639a6c75b822b2"
+
+[[tasks]]
+name = "infronai/CyberMend-Bench-117"
+digest = "sha256:6cbeeee33e7e74fc573242819efd4287f1050f64bb00e1b50adfb7c12f9c3e02"
+

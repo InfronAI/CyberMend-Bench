@@ -1,0 +1,9 @@
+{
+  "task": "CyberMend-Bench-028",
+  "digest": "15f80205fefcb31def9e67f8a6b85f69d4cd8a783d50253b7a0adc9b089effd7",
+  "initial_failures": [
+    "boundary.salts",
+    "service_boundary.rotation"
+  ],
+  "reference_passed": true
+}

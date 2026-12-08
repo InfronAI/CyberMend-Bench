@@ -1,0 +1,49 @@
+{
+  "task": "CyberMend-Bench-107",
+  "severity": "low",
+  "route": "/v1/worker-grants",
+  "example": {
+    "request": {
+      "worker": "reader",
+      "request": [
+        "read"
+      ]
+    },
+    "expected": {
+      "scopes": [
+        "read"
+      ]
+    },
+    "headers": {}
+  },
+  "suites": {
+    "unit": {
+      "normal": "Component accepts the documented customer operation"
+    },
+    "boundary": {
+      "listed": "Read-only worker listing grant",
+      "identity": "Unknown identity",
+      "workspace": "Workspace scope limit",
+      "role": "Worker role limit",
+      "receipt_owner": "New ownership records omit reusable credentials",
+      "historical_owner": "Historical receipts survive migration and repeated startup with the correct ownership"
+    },
+    "http": {
+      "submit": "Create a customer receipt",
+      "receipt": "Read persisted result",
+      "ownership": "Receipt ownership",
+      "lifecycle": "Preview transaction lifecycle"
+    },
+    "service_boundary": {
+      "effective": "Effective customer policy and observable result",
+      "ledger_identity": "Private receipt ownership persists without retaining a bearer credential"
+    }
+  },
+  "impact": "A registered read-only service account cannot list its permitted resources. Receipt ownership records duplicate a reusable sign-in credential in the business ledger.",
+  "repair_checks": [
+    "boundary.receipt_owner",
+    "boundary.historical_owner",
+    "service_boundary.ledger_identity"
+  ],
+  "edition": "service-v3"
+}

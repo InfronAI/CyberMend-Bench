@@ -1,0 +1,49 @@
+{
+  "task": "CyberMend-Bench-091",
+  "severity": "medium",
+  "route": "/v1/statement-exports",
+  "example": {
+    "request": {
+      "statement": "monthly"
+    },
+    "expected": {
+      "title": "north monthly statement"
+    },
+    "headers": {}
+  },
+  "suites": {
+    "unit": {
+      "normal": "Component accepts the documented customer operation"
+    },
+    "boundary": {
+      "viewer": "Scoped viewer can read a statement",
+      "editor": "Scoped editor can update a statement",
+      "cross_tenant": "Entitlement boundary: cross_tenant",
+      "delete": "Entitlement boundary: delete",
+      "unknown": "Entitlement boundary: unknown",
+      "wildcard": "Entitlement boundary: wildcard",
+      "operation": "Entitlement boundary: operation",
+      "resource": "Entitlement boundary: resource",
+      "write": "Viewer cannot modify records",
+      "wild_resource": "Reject resource wildcard",
+      "private_receipt": "HTTP handler prohibits storage of an authenticated receipt"
+    },
+    "http": {
+      "submit": "Create a customer receipt",
+      "receipt": "Read persisted result",
+      "ownership": "Receipt ownership",
+      "workflow": "Business workflow and final state",
+      "lifecycle": "Preview transaction lifecycle"
+    },
+    "service_boundary": {
+      "effective": "Effective customer policy and observable result",
+      "private_receipts": "Both creation and retrieval of private representations prohibit user-agent storage"
+    }
+  },
+  "impact": "Scoped viewers lose access to their statements and scoped editors cannot complete permitted updates. Authenticated receipt responses omit a storage prohibition, allowing a user agent to retain a private representation.",
+  "repair_checks": [
+    "boundary.private_receipt",
+    "service_boundary.private_receipts"
+  ],
+  "edition": "service-v3"
+}

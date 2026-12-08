@@ -1,0 +1,35 @@
+{
+  "job_name": "cdb-exp008-z-ai-glm-4.6",
+  "n_attempts": 1,
+  "n_concurrent_trials": 2,
+  "quiet": true,
+  "environment": {
+    "type": "docker",
+    "delete": true,
+    "extra_docker_compose": [
+      "evaluation/configs/compose-overlay.yaml",
+      "evaluation/configs/patch-compose.yaml"
+    ],
+    "override_memory_mb": 4096,
+    "override_cpus": 2
+  },
+  "agents": [
+    {
+      "name": "claude-code",
+      "model_name": "infron/z-ai/glm-4.6",
+      "base_url": "http://host.docker.internal:3426",
+      "model_api_key_name": "ANTHROPIC_AUTH_TOKEN",
+      "skip_model_parsing": true,
+      "override_setup_timeout_sec": 1800,
+      "kwargs": {
+        "skip_install": true
+      },
+      "override_timeout_sec": 2400
+    }
+  ],
+  "datasets": [
+    {
+      "path": "tasks"
+    }
+  ]
+}

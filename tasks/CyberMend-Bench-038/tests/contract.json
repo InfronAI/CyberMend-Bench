@@ -1,0 +1,54 @@
+{
+  "task": "CyberMend-Bench-038",
+  "severity": "low",
+  "route": "/v1/policy-revisions",
+  "example": {
+    "request": {
+      "document": "{\"version\": 1, \"default_deny\": true, \"rules\": [{\"effect\": \"allow\", \"action\": \"read\", \"resource\": \"/summary\"}]}"
+    },
+    "expected": {
+      "rules": 1,
+      "version": 1
+    },
+    "headers": {}
+  },
+  "suites": {
+    "unit": {
+      "normal": "Component accepts the documented customer operation"
+    },
+    "boundary": {
+      "order": "Stable canonical policy order",
+      "duplicates": "Reject unsupported duplicates",
+      "format": "Reject unsupported format",
+      "default": "Reject unsupported default",
+      "schema": "Reject unsupported schema",
+      "resources": "Reject unsupported resources",
+      "wildcard": "Reject unsupported wildcard",
+      "duplicate_rule": "Reject unsupported duplicate_rule",
+      "actions": "Reject unsupported actions",
+      "non_json": "Boundary: non_json",
+      "private_database": "New service state grants access only to the service owner",
+      "legacy_database": "Startup narrows legacy file permissions and preserves its contents"
+    },
+    "http": {
+      "submit": "Create a customer receipt",
+      "receipt": "Read persisted result",
+      "ownership": "Receipt ownership",
+      "lifecycle": "Queue transaction lifecycle",
+      "workflow": "Publisher can read a private, immutable revision"
+    },
+    "service_boundary": {
+      "effective": "Effective customer policy and observable result",
+      "committed_policy": "Reordered equivalent customer policies commit the same canonical rules",
+      "historical_export": "Historical database export preserves canonical ordering after another publication",
+      "private_database": "Persisted state stays private during an ordinary customer operation"
+    }
+  },
+  "impact": "Equivalent declarative policies are returned in inconsistent canonical order. Under a standard service umask the workspace database grants permissions to local principals other than the service owner.",
+  "repair_checks": [
+    "boundary.private_database",
+    "boundary.legacy_database",
+    "service_boundary.private_database"
+  ],
+  "edition": "service-v3"
+}

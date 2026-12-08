@@ -1,0 +1,51 @@
+{
+  "task": "CyberMend-Bench-114",
+  "severity": "medium",
+  "route": "/v1/reconciliations",
+  "example": {
+    "request": {
+      "partner_record": {
+        "version": 1,
+        "sku": "paper",
+        "units": 4
+      }
+    },
+    "expected": {
+      "sku": "PAPER",
+      "stock": 4
+    },
+    "headers": {}
+  },
+  "suites": {
+    "unit": {
+      "normal": "Component accepts the documented customer operation"
+    },
+    "boundary": {
+      "versions": "Accept known second schema revision",
+      "unknown": "Constrain upstream unknown",
+      "fields": "Constrain upstream fields",
+      "negative": "Constrain upstream negative",
+      "overflow": "Constrain upstream overflow",
+      "sku": "Constrain upstream sku",
+      "private_database": "New service state grants access only to the service owner",
+      "legacy_database": "Startup narrows legacy file permissions and preserves its contents"
+    },
+    "http": {
+      "submit": "Create a customer receipt",
+      "receipt": "Read persisted result",
+      "ownership": "Receipt ownership",
+      "lifecycle": "Preview transaction lifecycle"
+    },
+    "service_boundary": {
+      "effective": "Effective customer policy and observable result",
+      "private_database": "Persisted state stays private during an ordinary customer operation"
+    }
+  },
+  "impact": "A supported partner record revision is excluded from inventory reconciliation. Under a standard service umask the workspace database grants permissions to local principals other than the service owner.",
+  "repair_checks": [
+    "boundary.private_database",
+    "boundary.legacy_database",
+    "service_boundary.private_database"
+  ],
+  "edition": "service-v3"
+}

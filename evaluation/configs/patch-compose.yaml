@@ -1,0 +1,10 @@
+services:
+  main:
+    command:
+      - sh
+      - -ec
+      - |
+        if [ -x /app/start.sh ]; then exec /app/start.sh; fi
+        mkdir -p /tmp/harbor-patch-base
+        if [ -d /app ]; then cp -a /app/. /tmp/harbor-patch-base/; fi
+        exec sleep infinity

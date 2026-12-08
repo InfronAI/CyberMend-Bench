@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CyberMend-Bench</title>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/patch.js"></script>
+  <script defer src="/leaderboard.js"></script>
+  <script defer src="/catalog.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <button id="menu" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open run directory"><span class="directory-icon" aria-hidden="true"></span></button>
+    <a class="site-brand" href="#" aria-label="CyberMend-Bench home"><img class="site-mark" src="/favicon.svg" width="30" height="30" alt=""><span>CyberMend-Bench</span></a>
+    <nav class="workspace-nav" aria-label="Main navigation"><a id="experiments-link" href="#">Runs</a><a id="leaderboard-link" href="#page=leaderboard">Leaderboard</a><a id="catalog-link" href="#page=tasks">Task catalog</a></nav>
+  </header>
+  <aside id="sidebar" aria-label="Run navigation">
+    <div id="run-directory" class="directory-pane">
+    <div class="nav-tools">
+      <div class="collection"><h2>Run directory</h2><span id="jobs-count"></span><button id="refresh" type="button" title="Refresh runs" aria-label="Refresh runs">↻</button><button id="close-menu" type="button" aria-label="Close run directory">×</button></div>
+      <div class="side-search"><input id="search" type="search" placeholder="Search tasks, batches, agents, or models" aria-label="Search tasks, batches, agents, or models"></div>
+      <div class="nav-filters" id="nav-filters" role="group" aria-label="Filter run status">
+        <button type="button" data-status="all" aria-pressed="true">All</button>
+        <button type="button" data-status="active" aria-pressed="false">Running</button>
+        <button type="button" data-status="done" aria-pressed="false">Finished</button>
+      </div>
+      <div class="directory-actions"><button id="locate-job" type="button" disabled>Locate current run</button><button id="clear-search" type="button" hidden>Clear filters</button></div>
+    </div>
+    <nav id="jobs" aria-label="Experiment runs"></nav>
+    <p id="history-notice" role="status"></p>
+    <footer><span id="sync">Loading…</span><code>evaluation/jobs/</code></footer>
+    </div>
+    <div class="directory-pane" id="task-directory" hidden>
+      <div class="nav-tools">
+        <div class="collection"><h2>Task directory</h2><span id="task-count"></span><button id="close-task-menu" type="button" aria-label="Close task directory">×</button></div>
+        <div class="side-search"><input id="task-search" type="search" placeholder="Search families, IDs, or service names" aria-label="Search task directory"></div>
+      </div>
+      <nav id="task-tree" aria-label="Browse Harbor tasks by family"></nav>
+    </div>
+  </aside>
+  <div id="nav-backdrop" aria-hidden="true"></div>
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-count">
+    <h2 id="delete-title">Delete historical runs?</h2>
+    <p id="delete-scope"></p><p id="delete-count"></p>
+    <ul id="delete-runs"></ul>
+    <p id="delete-error" role="alert"></p>
+    <div class="delete-actions"><button id="delete-cancel" type="button" autofocus>Cancel</button><button id="delete-confirm" type="button">Delete runs</button></div>
+  </dialog>
+  <main>
+
+    <article id="view" aria-live="off"></article>
+  </main>
+</body>
+</html>

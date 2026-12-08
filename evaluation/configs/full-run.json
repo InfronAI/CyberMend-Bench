@@ -1,0 +1,32 @@
+{
+  "job_name": "cdb-full-claude-code",
+  "n_attempts": 1,
+  "n_concurrent_trials": 2,
+  "quiet": true,
+  "environment": {
+    "type": "docker",
+    "delete": true,
+    "extra_docker_compose": [
+      "evaluation/configs/compose-overlay.yaml",
+      "evaluation/configs/patch-compose.yaml"
+    ]
+  },
+  "agents": [
+    {
+      "name": "claude-code",
+      "model_name": "infron/qwen/qwen4-max[1m]",
+      "base_url": "http://host.docker.internal:3425",
+      "model_api_key_name": "ANTHROPIC_AUTH_TOKEN",
+      "skip_model_parsing": true,
+      "override_setup_timeout_sec": 1800,
+      "kwargs": {
+        "skip_install": true
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "path": "tasks"
+    }
+  ]
+}

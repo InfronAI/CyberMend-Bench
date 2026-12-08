@@ -1,0 +1,16 @@
+{
+  "registered": [
+    "https://desk.example.test",
+    "https://mobile.example.test"
+  ],
+  "subprotocol": "dispatch.v1",
+  "workspace_origins": {
+    "north": [
+      "https://desk.example.test",
+      "https://mobile.example.test"
+    ],
+    "south": [
+      "https://desk.example.test"
+    ]
+  }
+}

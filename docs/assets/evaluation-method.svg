@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="608" viewBox="0 0 1120 608" role="img" aria-labelledby="title desc">
+  <title id="title">How CyberMend-Bench evaluates defensive repair</title>
+  <desc id="desc">A customer report and isolated Harbor task inform a repair agent. An independent verifier checks security assertions, the original contract, and normal workflows against the release baseline. The task passes only when required checks pass. In a documented negative control, the security checks passed but a broken normal workflow produced a negative score.</desc>
+  <defs>
+    <style>
+      text { font-family: "General Sans", Arial, sans-serif; fill: #16181C; }
+      .title { font-family: Gelasio, Georgia, serif; font-size: 34px; font-weight: 700; }
+      .section { font-size: 22px; font-weight: 700; fill: #002461; }
+      .body { font-size: 19px; }
+      .label { font-size: 17px; font-weight: 700; fill: #004AB9; }
+      .note { font-size: 17px; fill: #454B54; }
+      .card { fill: #FFFFFF; stroke: #BCC7D6; stroke-width: 1.5; }
+      .flow { fill: none; stroke: #004AB9; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1118" height="606" rx="16" fill="#F6F9FD" stroke="#D8E2F0" stroke-width="2"/>
+  <text x="32" y="55" class="title">How CyberMend-Bench evaluates defensive repair</text>
+
+  <g id="task-and-agent">
+    <rect x="32" y="100" width="344" height="298" rx="16" class="card"/>
+    <text x="56" y="136" class="section">Isolated Harbor task</text>
+    <rect x="56" y="154" width="296" height="73" rx="8" fill="#E6F0FF"/>
+    <text x="74" y="182" class="body">Customer report</text>
+    <text x="74" y="209" class="body">Starting service repository</text>
+    <path d="M204 227V247" class="flow"/><path d="M199 246H209L204 255Z" fill="#004AB9"/>
+    <rect x="56" y="259" width="296" height="105" rx="8" fill="#F1F5FB"/>
+    <text x="74" y="290" class="label">Repair agent</text>
+    <text x="74" y="319" class="body">Investigates the report</text>
+    <text x="74" y="346" class="body">Edits code or configuration</text>
+  </g>
+
+  <g id="verification">
+    <rect x="457" y="100" width="336" height="298" rx="16" class="card"/>
+    <text x="479" y="136" class="section">Independent verifier</text>
+    <text x="479" y="166" class="note">Task contract and release baseline</text>
+    <rect x="479" y="185" width="292" height="44" rx="8" fill="#E6F0FF"/>
+    <text x="495" y="213" class="body">Security assertions</text>
+    <rect x="479" y="238" width="292" height="44" rx="8" fill="#E6F0FF"/>
+    <text x="495" y="266" class="body">Original service objective</text>
+    <rect x="479" y="291" width="292" height="44" rx="8" fill="#E6F0FF"/>
+    <text x="495" y="319" class="body">Normal customer workflows</text>
+    <text x="479" y="368" class="note">Records verdicts and new regressions</text>
+    <path d="M352 313H444" class="flow"/><path d="M443 308L452 313L443 318Z" fill="#004AB9"/>
+    <text x="405" y="300" text-anchor="middle" class="label">Patch</text>
+  </g>
+
+  <g id="scoring">
+    <rect x="874" y="100" width="214" height="298" rx="16" fill="#EBF1FF" stroke="#8FB4FF" stroke-width="1.5"/>
+    <text x="896" y="136" class="section">Task score</text>
+    <text x="896" y="191" class="label">+ Risk weight</text>
+    <text x="896" y="218" class="body">All checks pass</text>
+    <path d="M896 242H1066" stroke="#BCC7D6" stroke-width="1.5"/>
+    <text x="896" y="280" class="label">− Risk weight</text>
+    <text x="896" y="307" class="body">A defect remains</text>
+    <text x="896" y="332" class="body">or a workflow</text>
+    <text x="896" y="357" class="body">regresses</text>
+    <path d="M793 253H861" class="flow"/><path d="M860 248L869 253L860 258Z" fill="#004AB9"/>
+    <text x="833" y="239" text-anchor="middle" class="label">Verdicts</text>
+  </g>
+
+  <g id="negative-control">
+    <path d="M625 398V427" stroke="#004AB9" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="32" y="427" width="1056" height="148" rx="16" class="card"/>
+    <text x="56" y="462" class="section">Negative control · Task 001</text>
+    <text x="56" y="503" class="label">Security assertions</text>
+    <text x="56" y="535" class="body">All pass</text>
+    <path d="M337 485V544M770 485V544" stroke="#D8E2F0" stroke-width="1.5"/>
+    <text x="366" y="503" class="label">Normal customer workflow</text>
+    <text x="366" y="535" class="body">Preview workflow fails</text>
+    <text x="799" y="503" class="label">Task score</text>
+    <text x="799" y="535" class="body" font-weight="700">−0.4</text>
+    <text x="859" y="535" class="note">20 of 21 checks pass</text>
+  </g>
+</svg>

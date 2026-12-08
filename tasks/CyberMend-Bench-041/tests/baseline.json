@@ -1,0 +1,9 @@
+{
+  "task": "CyberMend-Bench-041",
+  "digest": "e0ed66a4ab82b26e22ed02b751ca47f0853891eeb628bc3130b86911e0c5a741",
+  "initial_failures": [
+    "boundary.metadata",
+    "service_boundary.redaction_count"
+  ],
+  "reference_passed": true
+}

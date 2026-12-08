@@ -1,0 +1,3 @@
+query Editorial($id: ID!) {
+  release(id: $id) { id annotation }
+}

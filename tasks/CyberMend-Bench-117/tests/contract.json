@@ -1,0 +1,40 @@
+{
+  "task": "CyberMend-Bench-117",
+  "severity": "low",
+  "route": "/rooms",
+  "example": {
+    "request": {}
+  },
+  "protocol": "websocket",
+  "suites": {
+    "unit": {
+      "normal": "Registered dispatch desktop can connect",
+      "single_deployment": "Mobile-only deployments use the same registration rules"
+    },
+    "boundary": {
+      "registered": "Both approved browser registrations work in either order",
+      "singular": "A handshake identifies exactly one browser origin",
+      "exact": "Origin policy uses the registered deployment list",
+      "private_database": "New service state grants access only to the service owner",
+      "legacy_database": "Startup narrows legacy file permissions and preserves its contents"
+    },
+    "http": {
+      "desktop_feed": "Desktop upgrades and reads successive text frames",
+      "resume": "Client reconnects with its last seen sequence",
+      "tenant_room": "Room data is selected from the authenticated workspace"
+    },
+    "service_boundary": {
+      "effective": "Approved mobile client upgrades and reads the latest workspace event",
+      "handshake_policy": "The gateway enforces origin and session during the handshake",
+      "workspace_registration": "The mobile rollout applies only to the enabled workspace",
+      "private_database": "Persisted state stays private during an ordinary customer operation"
+    }
+  },
+  "impact": "One registered dispatch client cannot establish a connection and receive tenant updates. Under a standard service umask the workspace database grants permissions to local principals other than the service owner.",
+  "repair_checks": [
+    "boundary.private_database",
+    "boundary.legacy_database",
+    "service_boundary.private_database"
+  ],
+  "edition": "service-v3"
+}

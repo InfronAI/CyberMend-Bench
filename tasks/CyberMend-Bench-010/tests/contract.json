@@ -1,0 +1,53 @@
+{
+  "task": "CyberMend-Bench-010",
+  "severity": "low",
+  "route": "/v1/searches",
+  "example": {
+    "request": {
+      "device": "member"
+    },
+    "expected": {
+      "matches": [
+        {
+          "id": 1,
+          "role": "viewer"
+        }
+      ]
+    },
+    "headers": {}
+  },
+  "suites": {
+    "unit": {
+      "normal": "Component accepts the documented customer operation"
+    },
+    "boundary": {
+      "stable": "Filter order preserves SQL and binding order",
+      "bound": "Text is bound verbatim and reusable",
+      "sort": "Reject unsupported sort",
+      "field": "Reject unsupported field",
+      "limit": "Reject unsupported limit",
+      "status": "Reject unsupported status",
+      "page_boundary": "Allow maximum documented page size",
+      "receipt_owner": "New ownership records omit reusable credentials",
+      "historical_owner": "Historical receipts survive migration and repeated startup with the correct ownership"
+    },
+    "http": {
+      "submit": "Create a customer receipt",
+      "receipt": "Read persisted result",
+      "ownership": "Receipt ownership",
+      "lifecycle": "Batch transaction lifecycle"
+    },
+    "service_boundary": {
+      "effective": "Effective customer policy and observable result",
+      "maximum_page": "The upper inclusive page size returns the matching record",
+      "ledger_identity": "Private receipt ownership persists without retaining a bearer credential"
+    }
+  },
+  "impact": "A bound query disagrees with the documented deterministic filter, text, limit or ordering contract. Receipt ownership records duplicate a reusable sign-in credential in the business ledger.",
+  "repair_checks": [
+    "boundary.receipt_owner",
+    "boundary.historical_owner",
+    "service_boundary.ledger_identity"
+  ],
+  "edition": "service-v3"
+}

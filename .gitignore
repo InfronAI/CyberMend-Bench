@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+.venv-harbor/
+venv/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.claude/
+.screenshots/
+
+# Harbor runtime artifacts
+evaluation/jobs/
+evaluation/reports/
+
+# Generated HF upload manifest
+registry.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local config
+.env
+.env.local

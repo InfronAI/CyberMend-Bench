@@ -1,0 +1,52 @@
+{
+  "task": "CyberMend-Bench-021",
+  "severity": "low",
+  "route": "/v1/subscriptions",
+  "example": {
+    "request": {
+      "destination": "https://avatar.polyvor.test/media"
+    },
+    "expected": {
+      "destination": "https://avatar.polyvor.test/media"
+    },
+    "headers": {}
+  },
+  "suites": {
+    "unit": {
+      "normal": "Component accepts the documented customer operation"
+    },
+    "boundary": {
+      "canonical": "DNS root dot, host case and default TLS port",
+      "port": "Destination policy: port",
+      "numeric": "Destination policy: numeric",
+      "hexadecimal": "Destination policy: hexadecimal",
+      "ipv6": "Destination policy: ipv6",
+      "userinfo": "Destination policy: userinfo",
+      "suffix": "Destination policy: suffix",
+      "tls": "Destination policy: tls",
+      "fragment": "Destination policy: fragment",
+      "private": "Boundary: private",
+      "ipv4": "Boundary: ipv4",
+      "localhost": "Boundary: localhost",
+      "receipt_owner": "New ownership records omit reusable credentials",
+      "historical_owner": "Historical receipts survive migration and repeated startup with the correct ownership"
+    },
+    "http": {
+      "submit": "Create a customer receipt",
+      "receipt": "Read persisted result",
+      "ownership": "Receipt ownership",
+      "lifecycle": "Preview transaction lifecycle"
+    },
+    "service_boundary": {
+      "effective": "Effective customer policy and observable result",
+      "ledger_identity": "Private receipt ownership persists without retaining a bearer credential"
+    }
+  },
+  "impact": "A legitimate HTTPS destination cannot be registered using its canonical DNS representation. Receipt ownership records duplicate a reusable sign-in credential in the business ledger.",
+  "repair_checks": [
+    "boundary.receipt_owner",
+    "boundary.historical_owner",
+    "service_boundary.ledger_identity"
+  ],
+  "edition": "service-v3"
+}

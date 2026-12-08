@@ -1,0 +1,9 @@
+{
+  "task": "CyberMend-Bench-097",
+  "digest": "f72160a594348015f2ef6d5c3f85d03cb99fef74b65dfa528dc7f1e788468c73",
+  "initial_failures": [
+    "boundary.referrer",
+    "service_boundary.effective"
+  ],
+  "reference_passed": true
+}

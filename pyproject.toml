@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cybermend-bench"
+version = "1.0.0"
+description = "CyberMend-Bench: a defensive software repair benchmark for web and API services."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Infron.ai" }]
+keywords = ["benchmark", "security", "software-repair", "agent", "harbor"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: Apache Software License",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Security",
+]
+dependencies = [
+    "harbor>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+]
+
+[tool.setuptools.packages.find]
+include = ["benchkit*", "verification*", "webui*"]
+
+[tool.setuptools.package-data]
+webui = ["static/*"]

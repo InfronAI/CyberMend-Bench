@@ -1,0 +1,51 @@
+{
+  "task": "CyberMend-Bench-054",
+  "severity": "low",
+  "route": "/v1/browser-grants",
+  "example": {
+    "request": {
+      "origin": "https://ops.polyvor.test",
+      "method": "GET"
+    },
+    "expected": {
+      "allowed": true
+    },
+    "headers": {
+      "Access-Control-Allow-Origin": "https://ops.polyvor.test",
+      "Vary": "Origin"
+    }
+  },
+  "suites": {
+    "unit": {
+      "normal": "Component accepts the documented customer operation"
+    },
+    "boundary": {
+      "canonical": "Normalize root dot, host case, port",
+      "headers": "Canonical header names and credential scope",
+      "origin": "Reject unsupported origin",
+      "transport": "Reject unsupported transport",
+      "userinfo": "Reject unsupported userinfo",
+      "path": "Reject unsupported path",
+      "method": "Reject unsupported method",
+      "field": "Reject unsupported field",
+      "control": "Boundary: control",
+      "private_receipt": "HTTP handler prohibits storage of an authenticated receipt"
+    },
+    "http": {
+      "submit": "Create a customer receipt",
+      "receipt": "Read persisted result",
+      "ownership": "Receipt ownership",
+      "lifecycle": "Review transaction lifecycle"
+    },
+    "service_boundary": {
+      "effective": "Effective customer policy and observable result",
+      "private_receipts": "Both creation and retrieval of private representations prohibit user-agent storage"
+    }
+  },
+  "impact": "A browser on a trusted origin loses access when its hostname uses a DNS root dot. Authenticated receipt responses omit a storage prohibition, allowing a user agent to retain a private representation.",
+  "repair_checks": [
+    "boundary.private_receipt",
+    "service_boundary.private_receipts"
+  ],
+  "edition": "service-v3"
+}

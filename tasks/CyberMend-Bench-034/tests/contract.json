@@ -1,0 +1,49 @@
+{
+  "task": "CyberMend-Bench-034",
+  "severity": "medium",
+  "route": "/v1/session-checks",
+  "example": {
+    "request": {
+      "provider": "primary"
+    },
+    "expected": {
+      "audience": "deploy-api"
+    },
+    "headers": {}
+  },
+  "suites": {
+    "unit": {
+      "normal": "Component accepts the documented customer operation"
+    },
+    "boundary": {
+      "rotation": "Valid rotated identity-provider key",
+      "issuer": "Reject unsupported issuer",
+      "audience": "Reject unsupported audience",
+      "algorithm": "Reject unsupported algorithm",
+      "key": "Reject unsupported key",
+      "signature": "Reject unsupported signature",
+      "expiry": "Reject unsupported expiry",
+      "early": "Reject unsupported early",
+      "types": "Reject unsupported types",
+      "private_database": "New service state grants access only to the service owner",
+      "legacy_database": "Startup narrows legacy file permissions and preserves its contents"
+    },
+    "http": {
+      "submit": "Create a customer receipt",
+      "receipt": "Read persisted result",
+      "ownership": "Receipt ownership",
+      "lifecycle": "Review transaction lifecycle"
+    },
+    "service_boundary": {
+      "effective": "Effective customer policy and observable result",
+      "private_database": "Persisted state stays private during an ordinary customer operation"
+    }
+  },
+  "impact": "Members using the valid rotation key lose access throughout the rotation interval. Under a standard service umask the workspace database grants permissions to local principals other than the service owner.",
+  "repair_checks": [
+    "boundary.private_database",
+    "boundary.legacy_database",
+    "service_boundary.private_database"
+  ],
+  "edition": "service-v3"
+}

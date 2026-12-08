@@ -1,0 +1,42 @@
+{
+  "task": "CyberMend-Bench-110",
+  "severity": "low",
+  "route": "/v1/access-reviews",
+  "example": {
+    "request": {
+      "decision": "approved",
+      "reference": "round-1"
+    },
+    "expected": {
+      "outcome": "approved",
+      "tenant": "north",
+      "reference": "round-1"
+    },
+    "headers": {}
+  },
+  "suites": {
+    "unit": {
+      "normal": "Component accepts the documented customer operation"
+    },
+    "boundary": {
+      "reference": "Preserve original event identity",
+      "decision": "Constrain recorded outcomes"
+    },
+    "http": {
+      "submit": "Create a customer receipt",
+      "receipt": "Read persisted result",
+      "ownership": "Receipt ownership",
+      "workflow": "Business workflow and final state",
+      "lifecycle": "Preview transaction lifecycle"
+    },
+    "service_boundary": {
+      "effective": "Effective customer policy and observable result"
+    }
+  },
+  "impact": "Case folding breaks correlation with the original access-review event.",
+  "repair_checks": [
+    "boundary.reference",
+    "service_boundary.effective"
+  ],
+  "edition": "service-v3"
+}
